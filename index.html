@@ -64,7 +64,8 @@ footer p{margin:0}
 (function(){
   var dest = 'https://seosan-info.github.io/geoje/';
   try {
-    var t = setTimeout(function(){ location.replace(dest); }, 2500);
+    var q = String(location.search || '');   /* ?me=1 · ?notrack=1 은 넘어간 페이지까지 이어 준다 */
+    var t = setTimeout(function(){ location.replace(dest + q); }, 2500);
     document.addEventListener('click', function(){ clearTimeout(t); }, { once: true });
   } catch(e) {}
 })();
